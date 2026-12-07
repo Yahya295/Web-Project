@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+    <title>Sign Up | Property Dealing</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .6)), url("bg-img.jpg") center center / cover no-repeat fixed;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 50px 30px 100px 30px;
+            background: transparent;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-self: start;
+        }
+        .logo img {
+            width: 70px;
+            height: auto;
+        }
+        .nav-menu {
+            justify-self: center;
+        }
+        .nav-menu ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #cccccc;
+            font-size: 18px;
+            transition: color .3s ease;
+        }
+        .nav-menu a:hover {
+            color: white;
+        }
+        .call-button {
+            justify-self: end;
+            background-color: rgb(0, 143, 0);
+            color: #dbdbdb;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+        .button {
+            display: inline-block;
+            background-color: rgb(0, 143, 0);
+            color: #f3f3f3;
+            text-decoration: none;
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 5px;
+            font: inherit;
+            transition: background-color .3s ease, transform .3s ease;
+        }
+        .button:hover {
+            background-color: #087208;
+            transform: translateY(-2px);
+        }
+        .signup-content {
+            color: #cccccc;
+            padding-bottom: 30px;
+        }
+        .page-heading {
+            text-align: center;
+            margin: 0 0 15px;
+            font-size: 36px;
+        }
+        .page-intro {
+            max-width: 720px;
+            margin: 0 auto 42px;
+            text-align: center;
+            line-height: 1.7;
+            font-size: 18px;
+        }
+        .signup-layout {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 30px;
+            align-items: stretch;
+        }
+        .signup-form, .signup-benefits {
+            background-color: #cccccc;
+            color: #333;
+            padding: 32px;
+            border-radius: 10px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+        }
+        .signup-form h2, .signup-benefits h2 {
+            margin: 0 0 22px;
+            font-size: 25px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 18px;
+        }
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+        .form-field.full-width {
+            grid-column: 1 / -1;
+        }
+        .form-field label {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-field input, .form-field select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #999;
+            border-radius: 5px;
+            background: #fff;
+            color: #333;
+            font: inherit;
+        }
+        .form-field input:focus, .form-field select:focus {
+            outline: 2px solid rgb(0, 143, 0);
+            border-color: transparent;
+        }
+        .form-note {
+            margin: 0 0 18px;
+            line-height: 1.6;
+            color: #555;
+            font-size: 14px;
+        }
+        .signup-form button {
+            width: 100%;
+            cursor: pointer;
+        }
+        .signup-form button:disabled {
+            cursor: wait;
+            opacity: .7;
+        }
+        .form-status {
+            margin: 0 0 16px;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+        .form-status[data-state="error"] { color: #a32323; }
+        .form-status[data-state="success"] { color: #087208; }
+        .form-status[data-state="pending"] { color: #555; }
+        [hidden] { display: none !important; }
+        .signup-benefits {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .signup-benefits h2 {
+            color: #222;
+        }
+        .signup-benefits > p {
+            margin: 0 0 22px;
+            line-height: 1.7;
+            color: #444;
+        }
+        .benefit-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .benefit-list li {
+            position: relative;
+            padding: 14px 0 14px 34px;
+            border-top: 1px solid #aaa;
+            line-height: 1.5;
+        }
+        .benefit-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 2px;
+            color: rgb(0, 143, 0);
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .text-link {
+            color: rgb(0, 143, 0);
+            text-decoration: none;
+            transition: color .3s ease;
+        }
+        .footer {
+            color: #cccccc;
+            margin-top: 85px;
+            padding: 50px 30px 0;
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+        .footer-section h3 {
+            color: #cccccc;
+            font-size: 20px;
+            margin: 0 0 20px;
+        }
+        .footer-section p {
+            color: #cccccc;
+            line-height: 1.7;
+            margin: 0;
+        }
+        .footer-section a {
+            display: block;
+            color: #cccccc;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color .3s ease;
+        }
+        .footer-section a:hover {
+            color: rgb(0, 143, 0);
+        }
+        .footer-bottom {
+            border-top: 1px solid #cccccc;
+            text-align: center;
+            padding: 15px 0;
+        }
+        .footer-bottom p {
+            color: #cccccc;
+            margin: 0;
+            font-size: 14px;
+        }
+        @media (max-width: 900px) {
+            header {
+                grid-template-columns: auto 1fr auto;
+                gap: 15px;
+                padding: 35px 10px 70px;
+            }
+            .logo img {
+                width: 60px;
+            }
+            .nav-menu ul {
+                gap: 15px;
+            }
+            .nav-menu a {
+                font-size: 16px;
+            }
+            .signup-layout {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            .signup-form, .signup-benefits {
+                padding: 25px;
+            }
+            .footer-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 15px;
+            }
+            header {
+                grid-template-columns: 1fr auto;
+                gap: 20px 10px;
+                padding: 25px 5px 45px;
+            }
+            .logo img {
+                width: 55px;
+            }
+            .nav-menu {
+                grid-column: 1 / -1;
+                grid-row: 2;
+                justify-self: center;
+                width: 100%;
+            }
+            .nav-menu ul {
+                justify-content: center;
+                gap: 20px;
+            }
+            .nav-menu a {
+                font-size: 15px;
+            }
+            .call-button {
+                font-size: 14px;
+                padding: 9px 12px;
+            }
+            .page-heading {
+                font-size: 29px;
+            }
+            .page-intro {
+                margin-bottom: 30px;
+                font-size: 16px;
+            }
+            .signup-layout, .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-field.full-width {
+                grid-column: auto;
+            }
+            .signup-form, .signup-benefits {
+                padding: 23px 20px;
+            }
+            .footer {
+                margin-top: 50px;
+                padding: 35px 15px 0;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding-bottom: 30px;
+            }
+            .footer-section h3 {
+                font-size: 19px;
+                margin-bottom: 12px;
+            }
+            .footer-section a {
+                overflow-wrap: anywhere;
+            }
+            .footer-bottom p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class = "container">
+        <header>
+            <div class = "logo">
+                <a href="home.html">
+                    <img src = "logo.svg" alt = "Website Logo">
+                </a>
+            </div>
+
+            <nav class = "nav-menu">
+                <ul>
+                    <li><a href = "home.html">Home</a></li>
+                    <li><a href = "about.html">About Us</a></li>
+                    <li><a href = "contact.html">Contact Us</a></li>
+                    <li><a href = "projects.html">Projects</a></li>
+                    <li><a href = "investment.html">Investment Opportunities</a></li>
+                    <li><a href = "signup.html" aria-current = "page">Sign Up</a></li>
+                </ul>
+            </nav>
+
+            <a href = "tel:+923156611196" class = "call-button">Call Now</a>
+        </header>
+        <main class = "signup-content">
+            <h1 class = "page-heading" id="page-heading">Create Your Account</h1>
+            <p class = "page-intro">
+                Join Property Dealing to keep your property search organized and get guidance from our Lahore
+                real estate team.
+            </p>
+            <section class = "signup-layout" aria-label = "Create an account">
+                <div class = "signup-form">
+                    <h2 id="account-form-title">Sign Up</h2>
+                    <form id="account-form">
+                        <div class = "form-grid">
+                            <div class = "form-field" data-signup-only>
+                                <label for = "full-name">Full name</label>
+                                <input id = "full-name" name = "full_name" type = "text" autocomplete = "name" placeholder = "Your name" required>
+                            </div>
+                            <div class = "form-field" data-signup-only>
+                                <label for = "phone">Phone number</label>
+                                <input id = "phone" name = "phone" type = "tel" autocomplete = "tel" placeholder = "+92 3XX XXXXXXX" required>
+                            </div>
+                            <div class = "form-field full-width">
+                                <label for = "email">Email address</label>
+                                <input id = "email" name = "email" type = "email" autocomplete = "email" placeholder = "you@example.com" required>
+                            </div>
+                            <div class = "form-field full-width" data-signup-only>
+                                <label for = "interest">I am interested in</label>
+                                <select id = "interest" name = "interest" required>
+                                    <option value = "" disabled selected>Select a property goal</option>
+                                    <option>Buying a home</option>
+                                    <option>Finding an apartment</option>
+                                    <option>Residential plots</option>
+                                    <option>Property investment</option>
+                                    <option>Selling a property</option>
+                                </select>
+                            </div>
+                            <div class = "form-field full-width">
+                                <label for="password">Password</label>
+                                <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                            </div>
+                        </div>
+                        <p class="form-note"><span id="account-mode-label">Already have an account? </span><a class="text-link" id="account-mode-link" href="#login">Log In</a></p>
+                        <p class="form-status" id="account-status" role="status" aria-live="polite"></p>
+                        <button class = "button" type = "submit">Create Account</button>
+                        <button class="button" id="sign-out-button" type="button" hidden>Log Out</button>
+                    </form>
+                </div>
+                <aside class = "signup-benefits">
+                    <h2>Your property journey, made simpler</h2>
+                    <p>Tell us what you are looking for and our team can help you explore suitable options across Lahore.</p>
+                    <ul class = "benefit-list">
+                        <li>Share your budget and property preferences.</li>
+                        <li>Get information about homes, apartments, plots, and commercial spaces.</li>
+                        <li>Speak directly with our team when you are ready.</li>
+                    </ul>
+                </aside>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+
+    <footer class = "footer">
+        <div class = "footer-container">
+            <div class = "footer-section">
+                <h3>Property Dealing</h3>
+                <p>Your trusted partner for buying, selling, and investing in properties across Lahore.</p>
+            </div>
+            <div class = "footer-section">
+                <h3>Quick Links</h3>
+                <a href = "home.html">Home</a>
+                <a href = "about.html">About Us</a>
+                <a href = "contact.html">Contact Us</a>
+                <a href = "projects.html">Projects</a>
+                <a href = "investment.html">Investment Opportunities</a>
+            </div>
+            <div class = "footer-section">
+                <h3>Our Services</h3>
+                <a href = "projects.html">Residential Properties</a>
+                <a href = "projects.html">Commercial Properties</a>
+                <a href = "investment.html">Property Investment</a>
+            </div>
+            <div class = "footer-section">
+                <h3>Contact Us</h3>
+                <p>Lahore, Pakistan</p>
+                <a href = "tel:+923156611196">+92 315 6611196</a>
+                <a href = "mailto:yahyasarkar295@gmail.com">yahyasarkar295@gmail.com</a>
+            </div>
+        </div>
+        <div class = "footer-bottom">
+            <p>&copy; 2026 Property Dealing. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
